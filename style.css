@@ -168,3 +168,18 @@ h1.page { font-size: clamp(28px, 4.8vw, 42px); font-weight: 900; line-height: 1.
 .go b { font-size: 19px; }
 .go b::after { content: " →"; color: var(--blue); }
 .go span { color: var(--muted); font-size: 15px; }
+
+/* 상담 후기: 한 줄로 오른쪽으로 흐름 */
+.reviews { padding-bottom: 72px; }
+.marquee { margin-top: 36px; overflow: hidden; }
+.marquee .track { display: flex; width: max-content; animation: slide-right 48s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.marquee ul { display: flex; gap: 20px; padding: 0 20px 0 0; margin: 0; list-style: none; }
+.marquee img { display: block; height: 380px; width: auto; border-radius: 12px; border: 1px solid var(--line); }
+@media (max-width: 640px) { .marquee img { height: 260px; } }
+@keyframes slide-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee .track { animation: none; }
+  .marquee ul[aria-hidden] { display: none; }
+}
