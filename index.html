@@ -6,188 +6,26 @@
 <title>Study hack | 공부의 방향을 설계하다</title>
 <meta name="description" content="영재고·과학고를 준비하는 학생을 위한 1:1 학습 진단, 개인별 학습 설계, 장기 학습 관리.">
 <meta property="og:title" content="Study hack | 공부의 방향을 설계하다">
-<meta property="og:description" content="공부의 양보다 중요한 것은, 공부의 방향입니다. 진단 → 설계 → 관리.">
+<meta property="og:description" content="영재고·과학고를 준비하는 학생을 위한 1:1 학습 진단, 개인별 학습 설계, 장기 학습 관리.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<style>
-/* 1기 신청 페이지(apply.html)와 같은 색·글꼴을 쓴다 */
-:root {
-  --navy: #0e2454;
-  --blue: #3e6fd8;
-  --marker: #b9cdf4;
-  --mist: #f2f5fb;
-  --muted: #4a5878;
-  --line: #dbe2ef;
-  --f-logo: "Archivo", "Arial Black", sans-serif;
-  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { margin: 0; background: #fff; color: var(--navy); font-family: var(--f-body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
-a { color: inherit; }
-.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.logo { font-family: var(--f-logo); font-weight: 900; letter-spacing: -0.04em; white-space: nowrap; text-decoration: none; }
-.logo .h { margin-left: 0.28em; padding: 0 0.12em; background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 95%, transparent 95%); }
-.mark { padding: 0 0.12em; background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 94%, transparent 94%); }
-h1, h2, h3 { margin: 0; letter-spacing: -0.03em; text-wrap: balance; }
-h2 { font-size: clamp(26px, 4.4vw, 38px); font-weight: 900; line-height: 1.3; }
-.eyebrow { font-family: var(--f-logo); font-weight: 800; font-size: 13px; letter-spacing: 0.18em; color: var(--blue); }
-.sub { margin: 14px 0 0; color: var(--muted); font-size: 17px; max-width: 40em; }
-section { padding-block: 88px; border-bottom: 1px solid var(--line); }
-section.tint { background: var(--mist); }
-@media (max-width: 640px) { section { padding-block: 64px; } }
-.note { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 2px 8px; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 6px; border: 0; font: 700 16px/1 var(--f-body); text-decoration: none; cursor: pointer; background: var(--blue); color: #fff; }
-.btn:hover { background: #2f5fc9; }
-.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
-.btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
-.btn.ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
-.btn.ghost:hover { background: var(--navy); color: #fff; }
-
-/* Header */
-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-header .logo { font-size: 22px; }
-header nav { display: flex; gap: 22px; font-family: var(--f-logo); font-weight: 800; font-size: 13px; letter-spacing: 0.12em; }
-header nav a { text-decoration: none; color: var(--muted); }
-header nav a:hover { color: var(--navy); }
-@media (max-width: 820px) { header nav { display: none; } }
-
-/* Hero */
-.hero { padding-block: 96px 104px; }
-.hero h1 { margin-top: 18px; font-size: clamp(34px, 6.4vw, 62px); font-weight: 900; line-height: 1.22; }
-.hero .lead { margin: 26px 0 0; font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 34em; }
-.pills { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.pills li { font-size: 14px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
-.cta-row { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-
-/* Problem */
-.worries { margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 760px) { .worries { grid-template-columns: 1fr; } }
-.worries li { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; font-size: 16px; font-weight: 500; }
-.verdict { margin: 32px 0 0; font-size: clamp(18px, 2.6vw, 22px); font-weight: 700; max-width: 32em; }
-
-/* Process */
-.process { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-@media (max-width: 760px) { .process { grid-template-columns: 1fr; } }
-.process li { border: 1px solid var(--line); border-radius: 10px; padding: 26px 24px; display: flex; flex-direction: column; gap: 8px; }
-.process .num { font-family: var(--f-logo); font-weight: 900; font-size: 28px; color: var(--blue); line-height: 1; }
-.process .en { font-family: var(--f-logo); font-weight: 800; font-size: 12px; letter-spacing: 0.18em; color: var(--muted); }
-.process h3 { font-size: 22px; font-weight: 900; }
-.process p { margin: 0; color: var(--muted); font-size: 15px; }
-
-/* Services */
-.services { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 760px) { .services { grid-template-columns: 1fr; } }
-.svc { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px; }
-.svc .tag { font-family: var(--f-logo); font-weight: 800; font-size: 12px; letter-spacing: 0.18em; color: var(--blue); }
-.svc h3 { font-size: 24px; font-weight: 900; line-height: 1.3; }
-.svc .desc { margin: 0; color: var(--muted); font-size: 15px; }
-.svc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
-.svc li { display: flex; gap: 10px; }
-.svc li::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; border-radius: 4px; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
-.svc dl { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; }
-.svc dt { font-weight: 700; }
-.svc dd { margin: 0; color: var(--muted); }
-
-/* Tables */
-.table-wrap { margin-top: 36px; overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; }
-th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-thead th { font-size: 13px; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--navy); }
-tbody th { font-weight: 700; white-space: nowrap; }
-td.num { font-variant-numeric: tabular-nums; font-weight: 700; }
-.caution { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
-
-/* Report preview */
-.report { margin-top: 36px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.report-head { background: var(--navy); color: #fff; padding: 18px 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; }
-.report-head b { font-family: var(--f-logo); letter-spacing: 0.12em; }
-.report-body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-@media (max-width: 760px) { .report-body { grid-template-columns: 1fr; } }
-.report h3 { font-size: 16px; margin-bottom: 10px; }
-.report p, .report li { font-size: 15px; color: var(--muted); }
-.report p { margin: 0; }
-.report ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
-.bar { display: grid; grid-template-columns: 7em 1fr 2.4em; gap: 10px; align-items: center; font-size: 14px; margin-bottom: 8px; }
-.bar .track { height: 8px; background: var(--mist); border-radius: 4px; overflow: hidden; }
-.bar .fill { height: 100%; background: var(--blue); }
-.bar .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-.roadmap { grid-column: 1 / -1; }
-.roadmap ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 760px) { .roadmap ul { grid-template-columns: 1fr; } }
-.roadmap li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
-.roadmap li b { display: block; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
-
-/* Voices */
-.voices { margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-@media (max-width: 900px) { .voices { grid-template-columns: 1fr; } }
-.voices li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px 22px; display: flex; flex-direction: column; gap: 14px; }
-.voices .q { margin: 0; font-size: 15px; }
-.voices .q.ours { color: var(--muted); border-left: 3px solid var(--marker); padding-left: 12px; }
-.voices .a { margin: 0; font-size: 17px; font-weight: 700; }
-.voices small { color: var(--muted); font-size: 13px; margin-top: auto; }
-
-/* About */
-.about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
-@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 28px; } }
-.about p { margin: 0 0 16px; color: var(--muted); font-size: 17px; }
-.creds { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.creds li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; display: flex; flex-direction: column; }
-.creds strong { font-size: 16px; }
-.creds span { font-size: 13px; color: var(--muted); }
-
-/* Series link */
-.series { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid var(--line); border-radius: 12px; padding: 28px 28px; }
-.series h3 { font-size: 22px; font-weight: 900; margin-top: 6px; }
-.series p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
-
-/* FAQ */
-details { border-top: 1px solid var(--line); padding: 16px 0; }
-details:last-of-type { border-bottom: 1px solid var(--line); }
-summary { cursor: pointer; font-weight: 700; font-size: 17px; }
-details p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
-.faq { margin-top: 32px; max-width: 760px; }
-
-.final { text-align: center; }
-.final p { margin: 18px auto 0; color: var(--muted); max-width: 32em; font-size: 17px; }
-.final .btn { margin-top: 30px; }
-.final .tagline { margin-top: 28px; font-family: var(--f-logo); font-weight: 800; font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
-
-footer { color: var(--muted); font-size: 13px; padding-block: 36px 48px; }
-footer .wrap { display: flex; flex-direction: column; gap: 10px; }
-footer .logo { color: var(--navy); font-size: 20px; }
-footer dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; }
-footer dd { margin: 0; }
-footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<!-- ============================================================
-  ✏️ 여기만 바꾸면 됩니다
-  CONSULT_URL : 상담 신청 링크 (상담용 구글 설문지를 만들면 그 주소로 교체)
-============================================================ -->
-<script>
-  window.STUDYHACK = {
-    CONSULT_URL: "https://www.threads.net/@study_hack26"
-  };
-</script>
 
 <header>
   <div class="wrap">
     <a class="logo" href="./" aria-label="Study hack 홈">Study<span class="h">hack</span></a>
     <nav aria-label="주요 메뉴">
-      <a href="#about">ABOUT</a>
-      <a href="#service">SERVICE</a>
-      <a href="#diagnosis">DIAGNOSIS</a>
-      <a href="#story">STORY</a>
-      <a href="#faq">FAQ</a>
+      <a href="about.html">ABOUT</a>
+      <a href="service.html">SERVICE</a>
+      <a href="diagnosis.html">DIAGNOSIS</a>
+      <a href="story.html">STORY</a>
+      <a href="faq.html">FAQ</a>
+      <a class="nav-apply" href="apply.html">1기 교재 신청</a>
     </nav>
-    <a class="btn small js-consult" href="#contact">상담 신청</a>
+    <a class="btn small js-consult" href="#">상담 신청</a>
   </div>
 </header>
 
@@ -203,206 +41,24 @@ footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
         <li>장기 학습 관리</li>
       </ul>
       <div class="cta-row">
-        <a class="btn js-consult" href="#contact">무료 상담 신청 →</a>
-        <a class="btn ghost" href="#diagnosis">진단 서비스 자세히 보기</a>
+        <a class="btn js-consult" href="#">무료 상담 신청 →</a>
+        <a class="btn ghost" href="diagnosis.html">진단 서비스 자세히 보기</a>
       </div>
     </div>
   </section>
-
-  <section class="tint" id="about">
-    <div class="wrap">
-      <h2>영재고·과학고를 준비하면서<br>이런 고민을 하고 계신가요?</h2>
-      <ul class="worries">
-        <li>아이가 어느 수준까지 공부해야 하는지 모르겠습니다.</li>
-        <li>선행학습을 하고 있지만 제대로 이해하고 있는지 확신이 없습니다.</li>
-        <li>수학과 과학 중 무엇을 먼저 보완해야 할지 모르겠습니다.</li>
-        <li>학원은 다니고 있지만 아이에게 맞는 방향인지 궁금합니다.</li>
-        <li>지금 공부 방식으로 목표 학교에 도전할 수 있을지 고민됩니다.</li>
-        <li>공부 계획은 세우지만 꾸준히 실행하지 못합니다.</li>
-      </ul>
-      <p class="verdict">문제는 공부량이 아니라, 학생의 지금 수준에 맞는 <span class="mark">학습 방향이 정해지지 않은 것</span>일 수 있습니다.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>진단 → 설계 → 관리</h2>
-      <p class="sub">문제집을 더 풀게 하기 전에, 어디서 막혔는지부터 찾습니다.</p>
-      <ol class="process">
-        <li><span class="num">01</span><span class="en">DIAGNOSIS</span><h3>진단</h3><p>학생의 현재 학습 수준과 취약점을 분석합니다. 점수보다 왜 틀렸는지를 봅니다.</p></li>
-        <li><span class="num">02</span><span class="en">PLANNING</span><h3>설계</h3><p>학생의 수준과 목표에 맞춰 무엇을 어떤 순서로 공부할지 개인별 로드맵을 만듭니다.</p></li>
-        <li><span class="num">03</span><span class="en">MANAGEMENT</span><h3>관리</h3><p>학습 진행 상황을 점검하고, 결과에 따라 계획을 조정합니다.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="tint" id="service">
-    <div class="wrap">
-      <h2>두 가지 서비스로 시작합니다</h2>
-      <div class="services">
-        <article class="svc">
-          <span class="tag">SERVICE 01</span>
-          <h3>Studyhack Diagnosis<br>1:1 학습 진단</h3>
-          <p class="desc">학생의 현재 학습 수준과 취약점을 분석하고 개인별 학습 방향을 제시합니다.</p>
-          <ul>
-            <li>학생·학부모 사전 인터뷰</li>
-            <li>수학·과학 학습 수준 평가</li>
-            <li>과목별 취약점 분석</li>
-            <li>선수학습과 보완 영역 확인</li>
-            <li>개인별 학습 진단 리포트</li>
-            <li>앞으로의 학습 방향 제안</li>
-          </ul>
-          <dl>
-            <dt>대상</dt><dd>영재고·과학고 준비생, 수학·과학 심화 학습 방향이 필요한 학생</dd>
-            <dt>진행</dt><dd>상담 시 안내</dd>
-            <dt>가격</dt><dd>상담 시 안내</dd>
-          </dl>
-          <a class="btn js-consult" href="#contact">진단 상담 신청</a>
-        </article>
-        <article class="svc">
-          <span class="tag">SERVICE 02</span>
-          <h3>Studyhack Management<br>3개월·6개월 장기 관리</h3>
-          <p class="desc">진단 결과를 바탕으로 학생의 학습 계획과 실행 과정을 꾸준히 관리합니다.</p>
-          <ul>
-            <li>개인별 주간 학습 계획</li>
-            <li>학습 진행 상황 점검</li>
-            <li>오답과 취약 영역 분석</li>
-            <li>학습 계획 수정</li>
-            <li>정기 학부모 피드백</li>
-            <li>월별 학습 성과 리포트</li>
-          </ul>
-          <dl>
-            <dt>대상</dt><dd>Studyhack Diagnosis를 받은 학생</dd>
-            <dt>기간</dt><dd>3개월 / 6개월</dd>
-            <dt>가격</dt><dd>상담 시 안내</dd>
-          </dl>
-          <a class="btn js-consult" href="#contact">관리 상담 신청</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="diagnosis">
-    <div class="wrap">
-      <h2>무엇을, 어떤 기준으로 보는가</h2>
-      <p class="sub">진단의 목적은 합격 가능성을 점치는 것이 아니라, 지금 상태와 보완할 부분을 정확히 아는 것입니다.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">진단 영역</th><th scope="col">확인하는 것</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">수학 개념</th><td>개념을 정확히 이해하고, 새로운 상황에 적용할 수 있는가</td></tr>
-            <tr><th scope="row">수학 문제 해결</th><td>풀이 전략을 스스로 세우고, 논리적으로 설명할 수 있는가</td></tr>
-            <tr><th scope="row">과학 개념</th><td>핵심 개념 사이의 연결을 이해하고 있는가</td></tr>
-            <tr><th scope="row">심화 학습</th><td>처음 보는 유형의 문제에 어떻게 접근하는가</td></tr>
-            <tr><th scope="row">학습 습관</th><td>계획을 세우고 실제로 실행하는가</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2 style="margin-top:72px; font-size:clamp(22px,3.4vw,28px)">진단 리포트 미리보기</h2>
-      <span class="note">예시 리포트 · 실제 학생 정보가 아닙니다</span>
-      <div class="report">
-        <div class="report-head"><b>STUDYHACK DIAGNOSIS REPORT</b><span>중학교 1학년 · 목표: 과학고</span></div>
-        <div class="report-body">
-          <div>
-            <h3>현재 학습 수준</h3>
-            <div class="bar"><span>수학 개념</span><span class="track"><span class="fill" style="width:80%;display:block"></span></span><span class="v">상</span></div>
-            <div class="bar"><span>수학 문제 해결</span><span class="track"><span class="fill" style="width:50%;display:block"></span></span><span class="v">중</span></div>
-            <div class="bar"><span>과학 개념</span><span class="track"><span class="fill" style="width:65%;display:block"></span></span><span class="v">중상</span></div>
-            <div class="bar"><span>학습 습관</span><span class="track"><span class="fill" style="width:40%;display:block"></span></span><span class="v">중하</span></div>
-          </div>
-          <div>
-            <h3>핵심 진단</h3>
-            <p>수학 선행 진도는 빠른 편이지만, 개념을 처음 보는 문제에 적용하는 힘이 부족합니다. 함수 단원에서 식은 세우지만 그래프와 연결하지 못하는 오답이 반복됩니다.</p>
-          </div>
-          <div>
-            <h3>학습 우선순위</h3>
-            <ol>
-              <li>중등 함수 개념 재정리</li>
-              <li>풀이 과정을 말로 설명하는 훈련</li>
-              <li>주간 계획 실행률 관리</li>
-            </ol>
-          </div>
-          <div>
-            <h3>점검 계획</h3>
-            <p>2주마다 취약 단원 확인 테스트, 1개월 차에 재진단 후 로드맵 조정.</p>
-          </div>
-          <div class="roadmap">
-            <h3>3개월 학습 로드맵</h3>
-            <ul>
-              <li><b>1개월 차</b>선행 진도 일시 조정, 중등 함수·방정식 개념 보완</li>
-              <li><b>2개월 차</b>심화 문제로 개념 적용 훈련, 오답 원인 분류</li>
-              <li><b>3개월 차</b>선행 재개, 처음 보는 유형 문제 접근 연습</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="tint">
     <div class="wrap">
-      <h2>관리는 이렇게 이루어집니다</h2>
-      <p class="sub">매주 계획과 실행을 비교하고, 그 결과로 다음 주 계획을 바꿉니다.</p>
-      <span class="note">예시 데이터 · 실제 학생 정보가 아닙니다</span>
-      <div class="table-wrap" style="margin-top:20px">
-        <table>
-          <thead><tr><th scope="col">관리 항목</th><th scope="col">이번 주</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">주간 학습 목표</th><td>수학 심화 문제 30개</td></tr>
-            <tr><th scope="row">실제 실행</th><td class="num">25개 완료</td></tr>
-            <tr><th scope="row">실행률</th><td class="num">83.3%</td></tr>
-            <tr><th scope="row">주요 취약점</th><td>함수 개념 응용</td></tr>
-            <tr><th scope="row">다음 주 계획</th><td>함수 심화 문제 보완</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="story">
-    <div class="wrap">
-      <h2>실제 상담에서 오간 이야기</h2>
-      <p class="sub">학부모님과 나눈 실제 대화 일부입니다. 이름과 개인정보는 지웠습니다.</p>
-      <ul class="voices">
-        <li>
-          <p class="q ours">"수학은 개념서 한 권 + 최상위 문제집 한 권. 이거는 중등까지 끌고 가 주세요. 고등학교부터는 좀 달라지는데, 그때 다시 연락 주세요."</p>
-          <p class="a">"네, 너무 자세히 알려주셔서 감사해요!"</p>
-          <small>학부모 상담</small>
-        </li>
-        <li>
-          <p class="q ours">학습 환경과 과목별 공부 방향 상담</p>
-          <p class="a">"큰 도움이 되었어요! 통합과학 인강 특히."</p>
-          <small>학부모 상담</small>
-        </li>
-        <li>
-          <p class="q ours">아이에게 맞는 학원과 학습 로드맵 상담</p>
-          <p class="a">"진심으로 같이 고민해 주셔서 감사드려요."</p>
-          <small>학부모 상담</small>
-        </li>
+      <h2>Studyhack을 더 알아보세요</h2>
+      <ul class="go">
+        <li><a href="about.html"><b>Studyhack 소개</b><span>학부모님의 고민과 진단 → 설계 → 관리 방식, 운영자 소개</span></a></li>
+        <li><a href="service.html"><b>서비스</b><span>1:1 학습 진단과 3·6개월 장기 관리</span></a></li>
+        <li><a href="diagnosis.html"><b>학습 진단</b><span>진단 기준과 진단 리포트 미리보기</span></a></li>
+        <li><a href="story.html"><b>상담 이야기</b><span>실제 학부모 상담에서 오간 대화</span></a></li>
+        <li><a href="faq.html"><b>자주 묻는 질문</b><span>대상, 진행 방식, 합격 보장 여부</span></a></li>
+        <li><a href="apply.html"><b>1기 교재 신청</b><span>성적대별 공부법 시리즈 PDF 3권</span></a></li>
       </ul>
     </div>
   </section>
-
-  <section class="tint">
-    <div class="wrap about">
-      <div>
-        <h2>직접 거쳐 온 길을,<br>아이에게 맞는 순서로</h2>
-      </div>
-      <div>
-        <p>올림피아드를 준비하며 가장 크게 배운 것은, 어려운 문제일수록 기본 개념을 어떻게 연결하느냐가 승부를 가른다는 점이었습니다.</p>
-        <p>그래서 Studyhack은 진도보다 개념의 연결을 먼저 봅니다. 제가 걸어온 길을 그대로 시키지 않고, 아이에게 맞는 순서를 찾는 데 그 경험을 씁니다.</p>
-        <ul class="creds" aria-label="운영자 학업 성과">
-          <li><strong>국제 화학올림피아드 전체 1위</strong><span>2026 Tuymaada · 미세유체 문항 최고득점 특별상</span></li>
-          <li><strong>화학올림피아드 국가대표</strong><span>2025 IMChO</span></li>
-          <li><strong>미국 수학경시 상위 1%</strong><span>AMC Honor Roll of Distinction</span></li>
-          <li><strong>TOEFL iBT</strong><span>Reading 25 · Listening 26</span></li>
-        </ul>
-        <p style="margin-top:14px; font-size:13px">위 내용은 운영자 개인의 학업 성과이며, 학생 지도 실적과는 별개입니다.</p>
-      </div>
-    </div>
-  </section>
-
   <section>
     <div class="wrap">
       <div class="series">
@@ -414,27 +70,12 @@ footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
       </div>
     </div>
   </section>
-
-  <section class="tint" id="faq">
-    <div class="wrap">
-      <h2>자주 묻는 질문</h2>
-      <div class="faq">
-        <details><summary>어떤 학생이 신청할 수 있나요?</summary><p>영재고·과학고 진학을 준비하거나, 수학·과학 심화 학습의 방향을 잡고 싶은 학생이 대상입니다.</p></details>
-        <details><summary>학원이나 과외를 병행해도 되나요?</summary><p>네. 지금 다니는 학원과 공부 환경을 그대로 두고, 그 안에서 무엇을 어떤 순서로 할지 설계합니다.</p></details>
-        <details><summary>진단만 신청할 수 있나요?</summary><p>네. 장기 관리 없이 진단만 받으실 수 있습니다.</p></details>
-        <details><summary>진단 후 어떤 결과물을 받나요?</summary><p>학습 수준, 과목별 분석, 취약점, 학습 우선순위, 3개월 로드맵이 담긴 진단 리포트를 받습니다. 위의 리포트 미리보기가 그 형식입니다.</p></details>
-        <details><summary>진행 방식과 가격은 어떻게 되나요?</summary><p>학생의 학년과 상황에 따라 달라 상담 시 안내해 드립니다.</p></details>
-        <details><summary>영재고·과학고 합격을 보장하나요?</summary><p>아니요. 합격을 보장하는 서비스가 아닙니다. 학생의 현재 학습 상태를 분석하고 준비 과정을 돕는 서비스입니다.</p></details>
-      </div>
-    </div>
-  </section>
-
   <section class="final" id="contact">
     <div class="wrap">
       <div class="eyebrow">START WITH STUDYHACK</div>
       <h2 style="margin-top:12px">우리 아이에게 필요한 공부의 방향,<br>지금 확인해 보세요.</h2>
       <p>올바른 학습 전략은 학생의 현재 수준을 이해하는 데서 시작합니다.</p>
-      <a class="btn js-consult" href="#contact">1:1 상담 신청하기 →</a>
+      <a class="btn js-consult" href="#">1:1 상담 신청하기 →</a>
       <div class="tagline">STUDYHACK · DIAGNOSIS · PLANNING · MANAGEMENT</div>
     </div>
   </section>
@@ -454,13 +95,6 @@ footer .links { display: flex; flex-wrap: wrap; gap: 16px; }
   </div>
 </footer>
 
-<script>
-(function () {
-  var C = window.STUDYHACK;
-  document.querySelectorAll('.js-consult').forEach(function (a) {
-    a.href = C.CONSULT_URL; a.target = '_blank'; a.rel = 'noopener';
-  });
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
