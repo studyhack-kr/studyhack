@@ -205,14 +205,11 @@ h1.page { font-size: clamp(28px, 4.8vw, 42px); font-weight: 900; line-height: 1.
   .svc, .sol li, .worries li, .process li, .go a, .voices li, .creds li, .series, .report, .marquee img { transition: none; }
 }
 
-/* 실제 성적표 */
-.report + .report { margin-top: 24px; }
-.report .scores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-.report .scores div { padding: 16px 12px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
-.report .scores div + div { border-left: 1px solid var(--line); }
-.report .scores span { font-size: 13px; color: var(--muted); }
-.report .scores b { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
-.report .scores small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.report .scores div:last-child b { color: var(--blue); }
-.report .bar { grid-template-columns: 9em 1fr 3em; }
-.report .opinion { color: var(--navy); background: var(--mist); border-radius: 8px; padding: 16px 18px; }
+
+/* 성적표 원본 이미지 */
+.sheets { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 760px) { .sheets { grid-template-columns: 1fr; } }
+.sheets a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.sheets a:hover { transform: scale(1.03); box-shadow: 0 14px 34px rgba(14, 36, 84, 0.14); position: relative; z-index: 1; }
+.sheets img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .sheets a { transition: none; } }
