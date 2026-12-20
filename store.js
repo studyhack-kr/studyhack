@@ -1,6 +1,6 @@
 // ✏️ 입금 계좌, 주문 접수 주소, 교재 목록은 여기서 바꿉니다
 var STORE = {
-  ORDER_URL: "", // order-server/Code.gs 를 배포하고 받은 웹 앱 주소
+  ORDER_URL: "https://script.google.com/macros/s/AKfycbx7f5iA7kkHeGX_r6qCGYN5et1VieuCtgZQg7hMscNtQq9P7CLXJqDeES84Hdu1UWcDgA/exec", // order-server/Code.gs 를 배포하고 받은 웹 앱 주소
   BANK: { name: "우리은행", number: "1002-439-281922", holder: "김건우" },
   // 과목, 단계, 가격은 order-server/Code.gs 와 같아야 합니다
   SUBJECTS: [
