@@ -45,8 +45,11 @@ header nav a:hover { color: var(--navy); }
 .hero { padding-block: 96px 104px; }
 .hero h1 { margin-top: 18px; font-size: clamp(34px, 6.4vw, 62px); font-weight: 900; line-height: 1.22; }
 .hero .lead { margin: 26px 0 0; font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 34em; }
-.pills { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.pills li { font-size: 14px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+.pills { margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.pills li { font-size: 14px; font-weight: 700; }
+.hero .cta-row .btn { transition: transform .18s ease, background-color .18s ease; }
+.hero .cta-row .btn:hover { transform: scale(1.07); }
+@media (prefers-reduced-motion: reduce) { .hero .cta-row .btn { transition: none; } }
 .cta-row { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Problem */

@@ -16,7 +16,7 @@ var STORE = {
   // 소개 문구나 미리보기가 따로 있는 교재 (교재 ID = 과목 ID + 단계 순서)
   EXTRA: {
     nt1: { desc: "나눗셈과 나머지에서 시작해 약수, 소수, 최대공약수, 진법까지. 영재원·영재고 수학의 첫 단추를 끼우는 정수론 입문서",
-      pages: ["img/books/nt1-sample-1.jpg", "img/books/nt1-sample-2.jpg", "img/books/nt1-sample-3.jpg"] }
+      pages: ["img/books/nt1-v2-1.jpg", "img/books/nt1-v2-2.jpg", "img/books/nt1-v2-3.jpg"] }
   }
 };
 
