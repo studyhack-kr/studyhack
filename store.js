@@ -1,0 +1,152 @@
+// ✏️ 입금 계좌, 주문 접수 주소, 교재 목록은 여기서 바꿉니다
+var STORE = {
+  ORDER_URL: "", // order-server/Code.gs 를 배포하고 받은 웹 앱 주소
+  BANK: { name: "우리은행", number: "1002-439-281922", holder: "김건우" },
+  // 과목, 단계, 가격은 order-server/Code.gs 와 같아야 합니다
+  SUBJECTS: [
+    { id: "nt", name: "정수론" }, { id: "geo", name: "기하" }, { id: "alg", name: "대수" },
+    { id: "comb", name: "조합" }, { id: "pc", name: "물리화학" }, { id: "ac", name: "분석화학" }
+  ],
+  LEVELS: [
+    { name: "초급", price: 9900, desc: "처음 시작하는 학생을 위한 {과목} 초급 교재" },
+    { name: "중급", price: 9900, desc: "초급을 마친 학생을 위한 {과목} 중급 교재" },
+    { name: "고급", price: 9900, desc: "중급을 마친 학생을 위한 {과목} 고급 교재" },
+    { name: "기출", price: 9900, desc: "{과목} 기출 문제를 모아 푸는 교재" }
+  ],
+  // 소개 문구나 미리보기가 따로 있는 교재 (교재 ID = 과목 ID + 단계 순서)
+  EXTRA: {
+    nt1: { desc: "나눗셈과 나머지에서 시작해 약수, 소수, 최대공약수, 진법까지. 영재원·영재고 수학의 첫 단추를 끼우는 정수론 입문서",
+      pages: ["img/books/nt1-sample-1.jpg", "img/books/nt1-sample-2.jpg", "img/books/nt1-sample-3.jpg"] }
+  }
+};
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) { return n.toLocaleString("ko-KR") + "원"; };
+  var title = function (b) { return "Studyhack " + b.subject + " " + b.level; };
+  var picked = { subject: "전체", level: "전체" }, current = null;
+  var BOOKS = [];
+  STORE.SUBJECTS.forEach(function (s) {
+    STORE.LEVELS.forEach(function (l, i) {
+      var id = s.id + (i + 1), extra = STORE.EXTRA[id] || {};
+      BOOKS.push({ id: id, subject: s.name, level: l.name, price: l.price, desc: extra.desc || l.desc.replace("{과목}", s.name), pages: extra.pages });
+    });
+  });
+
+  function filter(key, options) {
+    var box = $(key);
+    box.innerHTML = ["전체"].concat(options.map(function (o) { return o.name; })).map(function (n) {
+      return '<button type="button" data-name="' + n + '" aria-pressed="' + (n === "전체") + '">' + n + '</button>';
+    }).join("");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      picked[key] = b.dataset.name;
+      press(box.querySelectorAll("button"), b);
+      render();
+    });
+  }
+
+  function render() {
+    var q = $("q").value.replace(/\s/g, "").toLowerCase();
+    var list = BOOKS.filter(function (b) {
+      return (picked.subject === "전체" || b.subject === picked.subject) && (picked.level === "전체" || b.level === picked.level) && title(b).replace(/\s/g, "").toLowerCase().indexOf(q) >= 0;
+    });
+    $("count").innerHTML = "총 <b>" + list.length + "</b>권";
+    $("empty").hidden = list.length > 0;
+    $("items").innerHTML = list.map(function (b) {
+      return '<li class="item">' +
+        '<div class="cover" aria-hidden="true"><b>Studyhack<br>' + b.subject + ' ' + b.level + '</b><i></i><div class="logo">Study<span class="h">hack</span></div></div>' +
+        '<div><h3>' + title(b) + '</h3><p class="meta">Study hack · PDF</p>' +
+        '<p class="price">소장<b>' + won(b.price) + '</b></p><p class="desc">' + b.desc + '</p>' +
+        '<div class="acts"><button class="btn" type="button" data-buy="' + b.id + '" aria-label="' + title(b) + ' 구매하기">구매하기</button>' +
+        (b.pages ? '<button class="btn ghost" type="button" data-preview="' + b.id + '" aria-label="' + title(b) + ' 미리보기">미리보기</button>' : '') +
+        '</div></div></li>';
+    }).join("");
+  }
+
+  function press(buttons, on) {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === on); });
+  }
+  function find(id) { return BOOKS.filter(function (b) { return b.id === id; })[0]; }
+
+  function openBuy(b) {
+    current = b;
+    $("buy-title").textContent = title(b);
+    $("b-bank").textContent = STORE.BANK.name;
+    $("b-number").textContent = STORE.BANK.number;
+    $("b-holder").textContent = STORE.BANK.holder;
+    $("b-price").textContent = won(b.price);
+    $("copy").textContent = "계좌번호 복사";
+    $("err").textContent = "";
+    $("order").hidden = false;
+    $("done").hidden = true;
+    $("buy").showModal();
+  }
+
+  function openPreview(b) {
+    $("pv-title").textContent = title(b) + " 미리보기";
+    $("pages").innerHTML = b.pages.map(function (src, i) {
+      return '<a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + title(b) + ' 샘플 ' + (i + 1) + '쪽, 새 창에서 크게 보기" width="900" height="1273"></a>';
+    }).join("");
+    $("preview").showModal();
+  }
+
+  filter("subject", STORE.SUBJECTS);
+  filter("level", STORE.LEVELS);
+  $("q").addEventListener("input", render);
+  document.querySelector(".view").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    press(document.querySelectorAll(".view button"), b);
+    $("items").classList.toggle("grid", b.dataset.view === "grid");
+  });
+  $("items").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.buy) openBuy(find(b.dataset.buy));
+    else openPreview(find(b.dataset.preview));
+  });
+  document.querySelectorAll("dialog").forEach(function (d) {
+    d.addEventListener("click", function (e) {
+      if (e.target === d || e.target.closest("[data-close]")) d.close();
+    });
+  });
+
+  $("copy").addEventListener("click", function () {
+    navigator.clipboard.writeText(STORE.BANK.name + " " + STORE.BANK.number).then(
+      function () { $("copy").textContent = "복사했습니다"; },
+      function () { $("copy").textContent = "복사하지 못했습니다. 번호를 길게 눌러 복사해 주세요"; });
+  });
+
+  $("order").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var f = e.target, book = current, email = f.email.value.trim(), name = f.elements.name.value.trim();
+    $("err").textContent = "";
+    $("submit").disabled = true;
+    $("submit").textContent = "신청하는 중";
+    try {
+      if (!STORE.ORDER_URL) throw new Error("아직 주문 접수를 열지 않았습니다.");
+      var res, data;
+      try {
+        // Apps Script는 사전 요청(OPTIONS)을 받지 못하므로 헤더 없이 text/plain 으로 보낸다
+        res = await fetch(STORE.ORDER_URL, { method: "POST", body: JSON.stringify({ type: "order", book: book.id, email: email, name: name }) });
+        data = await res.json();
+      } catch (x) { throw new Error("신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요."); }
+      if (!data.ok) throw new Error(data.message);
+      $("done").innerHTML = '<h2>신청을 받았습니다</h2><p></p><p></p>';
+      var p = $("done").querySelectorAll("p");
+      p[0].textContent = "위 계좌로 " + won(data.amount) + "을 '" + name + "' 이름으로 입금해 주세요. 입금이 확인되면 " + email + " 주소로 PDF를 보내 드립니다.";
+      p[1].textContent = "주문번호 " + data.orderNo;
+      $("order").hidden = true;
+      $("done").hidden = false;
+      $("buy").scrollTop = 0;
+    } catch (x) {
+      $("err").textContent = x.message + " 신청이 끝나기 전에는 입금하지 말아 주세요.";
+    }
+    $("submit").disabled = false;
+    $("submit").textContent = "구매 신청하기";
+  });
+
+  render();
+})();
