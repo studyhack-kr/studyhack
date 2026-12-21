@@ -23,14 +23,22 @@ var STORE = {
       pages: ["img/books/nt3-p1.jpg", "img/books/nt3-p2.jpg", "img/books/nt3-p3.jpg"] },
     nt4: { desc: "합동식, 진법, 오일러 정리부터 위수와 이차잉여까지 자주 나오는 12개 유형. 영재원·영재고·올림피아드 출제 경향을 담은 정수론 유형편",
       pages: ["img/books/nt4-p1.jpg", "img/books/nt4-p2.jpg", "img/books/nt4-p3.jpg"] },
-    geo1: { desc: "점과 직선에서 시작해 삼각형의 합동과 닮음, 피타고라스 정리, 원, 사인법칙까지. 그림으로 생각하는 기하의 첫 단추" },
-    geo2: { desc: "방멱과 근축에서 시작해 구점원, 심슨선, 톨레미 정리, 변환까지. 초급에서 배운 원과 삼각형의 정리를 이어 보는 기하 두 번째 책" },
-    geo3: { desc: "데자르그·파스칼 정리와 반전에서 시작해 미켈 점, 기하 부등식과 극값까지. 증명을 스스로 완성하는 올림피아드 대비 기하 세 번째 책" },
-    geo4: { desc: "영재원·영재고·올림피아드에서 자주 나오는 기하 문제를 12개 유형으로 나눠 대표 풀이와 실전 문제로 정리한 기하 유형편" },
-    alg1: { desc: "식의 계산에서 시작해 방정식, 부등식, 함수, 지수와 로그, 수열까지. 문자로 생각하는 대수의 첫 단추" },
-    alg2: { desc: "고차방정식과 대칭식에서 시작해 부등식 증명, 점화식, 복소수, 함수방정식, 극한과 행렬까지. 초급에서 이어지는 대수 두 번째 책" },
-    alg3: { desc: "비에타 공식과 부등식 증명에서 시작해 생성함수, 함수방정식, 젠센 부등식까지. 증명을 완성하는 올림피아드 대비 대수 세 번째 책" },
-    alg4: { desc: "영재원·영재고·올림피아드에서 자주 나오는 대수 문제를 12개 유형으로 나눠 대표 풀이와 실전 문제로 정리한 대수 유형편" }
+    geo1: { desc: "점과 직선에서 시작해 삼각형의 합동과 닮음, 피타고라스 정리, 원, 사인법칙까지. 그림으로 생각하는 기하의 첫 단추",
+      pages: ["img/books/geo1-p1.jpg", "img/books/geo1-p2.jpg", "img/books/geo1-p3.jpg"] },
+    geo2: { desc: "방멱과 근축에서 시작해 구점원, 심슨선, 톨레미 정리, 변환까지. 초급에서 배운 원과 삼각형의 정리를 이어 보는 기하 두 번째 책",
+      pages: ["img/books/geo2-p1.jpg", "img/books/geo2-p2.jpg", "img/books/geo2-p3.jpg"] },
+    geo3: { desc: "데자르그·파스칼 정리와 반전에서 시작해 미켈 점, 기하 부등식과 극값까지. 증명을 스스로 완성하는 올림피아드 대비 기하 세 번째 책",
+      pages: ["img/books/geo3-p1.jpg", "img/books/geo3-p2.jpg", "img/books/geo3-p3.jpg"] },
+    geo4: { desc: "영재원·영재고·올림피아드에서 자주 나오는 기하 문제를 12개 유형으로 나눠 대표 풀이와 실전 문제로 정리한 기하 유형편",
+      pages: ["img/books/geo4-p1.jpg", "img/books/geo4-p2.jpg", "img/books/geo4-p3.jpg"] },
+    alg1: { desc: "식의 계산에서 시작해 방정식, 부등식, 함수, 지수와 로그, 수열까지. 문자로 생각하는 대수의 첫 단추",
+      pages: ["img/books/alg1-p1.jpg", "img/books/alg1-p2.jpg", "img/books/alg1-p3.jpg"] },
+    alg2: { desc: "고차방정식과 대칭식에서 시작해 부등식 증명, 점화식, 복소수, 함수방정식, 극한과 행렬까지. 초급에서 이어지는 대수 두 번째 책",
+      pages: ["img/books/alg2-p1.jpg", "img/books/alg2-p2.jpg", "img/books/alg2-p3.jpg"] },
+    alg3: { desc: "비에타 공식과 부등식 증명에서 시작해 생성함수, 함수방정식, 젠센 부등식까지. 증명을 완성하는 올림피아드 대비 대수 세 번째 책",
+      pages: ["img/books/alg3-p1.jpg", "img/books/alg3-p2.jpg", "img/books/alg3-p3.jpg"] },
+    alg4: { desc: "영재원·영재고·올림피아드에서 자주 나오는 대수 문제를 12개 유형으로 나눠 대표 풀이와 실전 문제로 정리한 대수 유형편",
+      pages: ["img/books/alg4-p1.jpg", "img/books/alg4-p2.jpg", "img/books/alg4-p3.jpg"] }
   }
 };
 
