@@ -38,7 +38,15 @@ var STORE = {
     alg3: { desc: "비에타 공식과 부등식 증명에서 시작해 생성함수, 함수방정식, 젠센 부등식까지. 증명을 완성하는 올림피아드 대비 대수 세 번째 책",
       pages: ["img/books/alg3-p1.jpg", "img/books/alg3-p2.jpg", "img/books/alg3-p3.jpg"] },
     alg4: { desc: "영재원·영재고·올림피아드에서 자주 나오는 대수 문제를 12개 유형으로 나눠 대표 풀이와 실전 문제로 정리한 대수 유형편",
-      pages: ["img/books/alg4-p1.jpg", "img/books/alg4-p2.jpg", "img/books/alg4-p3.jpg"] }
+      pages: ["img/books/alg4-p1.jpg", "img/books/alg4-p2.jpg", "img/books/alg4-p3.jpg"] },
+    comb1: { desc: "경우의 수에서 시작해 순열과 조합, 이항정리, 비둘기집 원리, 확률, 경로 세기와 게임까지. 나무그림과 표로 빠짐없이 세는 조합의 첫 단추",
+      pages: ["img/books/comb1-p1.jpg", "img/books/comb1-p2.jpg", "img/books/comb1-p3.jpg"] },
+    comb2: { desc: "교란순열과 카탈란 수에서 시작해 생성함수, 기댓값, 그래프 이론, 불변량과 극단 원리까지. 왜 그 수가 되는지 증명하는 조합 두 번째 책",
+      pages: ["img/books/comb2-p1.jpg", "img/books/comb2-p2.jpg", "img/books/comb2-p3.jpg"] },
+    comb3: { desc: "생성함수 심화와 램지 이론에서 시작해 확률적 방법, 조합 기하, 이중 세기, 게임 이론까지. 존재를 증명하는 올림피아드 대비 조합 세 번째 책",
+      pages: ["img/books/comb3-p1.jpg", "img/books/comb3-p2.jpg", "img/books/comb3-p3.jpg"] },
+    comb4: { desc: "줄 세우기와 뽑기, 분배, 포함과 배제부터 기댓값, 격자 경로, 색칠·불변량, 게임 전략까지 자주 나오는 12개 유형. 영재원·영재고·올림피아드 출제 경향을 담은 조합 유형편",
+      pages: ["img/books/comb4-p1.jpg", "img/books/comb4-p2.jpg", "img/books/comb4-p3.jpg"] }
   }
 };
 
