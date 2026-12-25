@@ -10,49 +10,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Nanum+Pen+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=20261220e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@800;900&display=swap">
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="style.css?v=20261225b">
 <style>
-  .bookgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px; }
-  .bk { border:1px solid var(--line); border-radius:12px; padding:22px; background:#fff; display:flex; flex-direction:column; }
+  .bookgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap); margin-top:28px; border-radius:var(--r); overflow:hidden; }
+  .bk { border-radius:var(--r-in); padding:28px 26px; background:var(--gray); display:flex; flex-direction:column; }
   .bk .lv { font-family:var(--f-logo); font-weight:800; font-size:12px; letter-spacing:.16em; color:var(--blue); }
-  .bk h3 { font-size:19px; font-weight:600; margin-top:8px; }
+  .bk:first-child { background:var(--yellow); }
+  .bk:first-child :is(p, ul, small) { color:#3a3300; }
+  .bk h3 { font-size:24px; font-weight:800; margin-top:8px; }
   .bk p { color:var(--muted); font-size:15px; margin:8px 0 0; }
   .bk ul { margin:12px 0 0; padding-left:18px; font-size:14px; color:var(--muted); }
   .bk .price { margin-top:auto; padding-top:18px; display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
   .bk .price b { font-size:22px; font-weight:700; }
   .bk .price small { color:var(--muted); font-size:12px; }
-  .status { display:inline-block; font-size:12px; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:1px 8px; margin-top:10px; align-self:flex-start; }
+  .status { display:inline-block; font-size:12px; font-weight:700; color:var(--muted); background:#fff; border-radius:99px; padding:3px 12px; margin-top:10px; align-self:flex-start; }
   .toc { columns:2; column-gap:40px; margin-top:20px; padding-left:22px; }
   .toc li { margin:6px 0; break-inside:avoid; }
   .samples { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px; }
   .samples figure { margin:0; }
-  .samples a { display:block; border:1px solid var(--line); border-radius:6px; overflow:hidden; box-shadow:0 6px 18px rgba(14,36,84,.08); }
+  .samples a { display:block; border:1px solid var(--line); border-radius:var(--r-in); overflow:hidden; }
   .samples img { display:block; width:100%; height:auto; }
   .samples figcaption { font-size:13px; color:var(--muted); margin-top:8px; text-align:center; }
   .info { display:grid; grid-template-columns:max-content 1fr; gap:10px 24px; margin-top:20px; font-size:15px; }
   .info dt { font-weight:700; }
   .info dd { margin:0; color:var(--muted); }
   .lineup { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-  .lineup span { border:1px solid var(--line); border-radius:999px; padding:4px 14px; font-size:14px; color:var(--muted); background:#fff; }
-  .lineup span.on { border-color:var(--blue); color:var(--blue); font-weight:700; }
+  .lineup span { border-radius:999px; padding:4px 14px; font-size:14px; color:var(--muted); background:var(--gray); }
+  .lineup span.on { background:var(--ink); color:#fff; font-weight:700; }
   @media (max-width: 860px) { .bookgrid { grid-template-columns:1fr; } .samples { grid-template-columns:repeat(2,1fr); } .toc { columns:1; } }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
-    <a class="logo" href="./" aria-label="Study hack 홈">Study<span class="h">hack</span></a>
+  <div class="bar">
+    <a class="logo" href="./" aria-label="Study hack 홈">Studyhack.</a>
     <nav aria-label="주요 메뉴">
-      <a href="./">HOME</a>
-      <a class="nav-apply" href="workbook.html">전자책 구매</a>
-      <a href="about.html">ABOUT</a>
-      <a href="service.html">SERVICE</a>
-      <a href="diagnosis.html">DIAGNOSIS</a>
-      <a href="story.html">STORY</a>
-      <a href="faq.html">FAQ</a>
-      <a class="nav-apply" href="apply.html">1기 교재 신청</a>
+      <a href="./">홈</a>
+      <a href="about.html">소개</a>
+      <a href="service.html">서비스</a>
+      <a href="diagnosis.html">학습 진단</a>
+      <a href="story.html">상담 이야기</a>
+      <a href="workbook.html">전자책 구매</a>
+      <a href="apply.html">1기 교재 신청</a>
+      <a href="faq.html">자주 묻는 질문</a>
     </nav>
     <a class="btn small js-consult" href="#">상담 신청</a>
   </div>
@@ -134,9 +137,9 @@
   </section>
 
   <section class="final" id="contact">
-    <div class="wrap">
-      <h2>출시 소식을<br>가장 먼저 받아 보세요.</h2>
-      <p>물리화학 교재가 나오면 상담 채널로 먼저 알려 드립니다.</p>
+    <div class="wrap box">
+      <h2>출시 소식을<br>가장 먼저 받아 보세요</h2>
+      <p>물리화학 교재가 나오면 상담 채널로 먼저 알려 드립니다</p>
       <a class="btn js-consult" href="#">출시 알림 받기 →</a>
       <div class="tagline">STUDYHACK · CONCEPT · PRACTICE · ADVANCED</div>
     </div>
@@ -145,7 +148,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="logo">Study<span class="h">hack</span></div>
+    <div class="logo">Studyhack.</div>
     <dl>
       <dt>상호</dt><dd></dd>
       <dt>대표자</dt><dd></dd>

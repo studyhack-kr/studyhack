@@ -86,7 +86,7 @@ var STORE = {
     $("empty").hidden = list.length > 0;
     $("items").innerHTML = list.map(function (b) {
       return '<li class="item">' +
-        '<div class="cover" aria-hidden="true"><b>Studyhack<br>' + b.subject + ' ' + b.level + '</b><i></i><div class="logo">Study<span class="h">hack</span></div></div>' +
+        '<div class="cover" aria-hidden="true"><b>Studyhack<br>' + b.subject + ' ' + b.level + '</b><i></i><div class="logo">Studyhack.</div></div>' +
         '<div><h3>' + title(b) + '</h3><p class="meta">Study hack · PDF</p>' +
         '<p class="price">소장<b>' + won(b.price) + '</b></p><p class="desc">' + b.desc + '</p>' +
         '<div class="acts"><button class="btn" type="button" data-buy="' + b.id + '" aria-label="' + title(b) + ' 구매하기">구매하기</button>' +

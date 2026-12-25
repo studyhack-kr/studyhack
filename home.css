@@ -1,0 +1,82 @@
+/* 메인(index.html) 전용. 공통은 base.css, 하위 페이지는 style.css */
+a { text-decoration: none; }
+p { margin: 0; }
+svg { width: 24px; height: 24px; flex: none; }
+
+section { width: min(960px, 100% - 40px); margin: 0 auto 128px; }
+.sub { margin-top: 12px; color: var(--mute); }
+
+/* 첫 화면 */
+.hero { padding-top: clamp(28px, 6vh, 64px); text-align: center; }
+.word { position: relative; display: inline-block; font: 900 clamp(60px, 13vw, 148px)/1 var(--f-logo); letter-spacing: -0.055em; padding-right: .2em; user-select: none; }
+.word span { display: inline-block; transform-origin: 50% 80%; animation: nod 7s infinite; }
+.word span:nth-child(4) { animation-delay: .5s; }
+.word span:nth-child(6) { animation-delay: 1s; }
+.word span:nth-child(9) { animation-delay: 1.5s; }
+.word span:not(:nth-child(4)):not(:nth-child(6)):not(:nth-child(9)) { animation: none; }
+.word i { position: absolute; right: 0; bottom: .155em; width: .185em; height: .185em; border-radius: 50%; background: var(--ink); animation: hop 7s infinite; }
+@keyframes nod { 0%, 12%, 100% { transform: none; } 3% { transform: scaleY(1.14); } 6% { transform: scaleY(.92) rotate(5deg); } 9% { transform: scaleY(1.03) rotate(-2deg); } }
+@keyframes hop { 0%, 30%, 100% { transform: none; } 33% { transform: scale(1.35, .6) translateY(.03em); } 40% { transform: translateY(-.62em) scale(.9, 1.12); background: var(--ink); } 47% { transform: none; } 49% { transform: scale(1.4, .55) translateY(.05em); } 53% { transform: translateY(-.12em); } 57% { transform: none; } }
+h1 { margin-top: 14px; font-size: clamp(17px, 2.5vw, 23px); font-weight: 600; letter-spacing: -0.025em; color: var(--mute); }
+
+.card { position: relative; display: grid; grid-template-columns: 1fr auto; align-content: space-between; gap: 6px 12px; padding: 24px 26px; border-radius: var(--r-in); background: var(--gray); text-align: left; transition: background-color .2s, border-radius .35s; }
+.card > span, .main span { font-size: 17px; font-weight: 700; }
+.card b { grid-column: 1 / -1; font-size: clamp(25px, 3.4vw, 34px); font-weight: 800; line-height: 1.2; letter-spacing: -0.045em; }
+.card svg { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+a.card:hover { background: #e0e0e0; border-radius: var(--r); }
+a.card:hover svg, .main a:hover svg { transform: translateX(5px); }
+
+.bento { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, minmax(148px, 1fr)); gap: var(--gap); margin-top: clamp(28px, 5vh, 48px); }
+.bento .card:nth-child(1) { border-top-left-radius: var(--r); }
+.bento .card:nth-child(3) { border-bottom-left-radius: var(--r); }
+.bento .main { grid-area: 1 / 2 / 4 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: var(--yellow); border-radius: var(--r-in) var(--r) var(--r) var(--r-in); }
+.main a { display: flex; align-items: center; justify-content: space-between; }
+.main .big { align-items: baseline; justify-content: flex-end; gap: 10px; }
+.main .big small { font-size: 15px; font-weight: 700; }
+.main .big b { font-size: clamp(34px, 5vw, 50px); line-height: 1; }
+.field { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px 0; justify-items: center; }
+.field svg { width: clamp(18px, 2.4vw, 24px); height: clamp(18px, 2.4vw, 24px); transition: none; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(#d4b000, #d4b000) center/100% 10px no-repeat; border-radius: 9px; cursor: grab; touch-action: pan-y; }
+input[type=range]:active { cursor: grabbing; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 64px; height: 44px; border-radius: var(--tr, 6px); background: var(--ink); }
+input[type=range]::-moz-range-thumb { width: 64px; height: 44px; border: 0; border-radius: var(--tr, 6px); background: var(--ink); }
+.hero .eyebrow { margin-top: 48px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 22px 0 0; padding: 0; list-style: none; }
+.chips li { padding: 8px 16px; border-radius: 99px; background: var(--gray); font-size: 15px; font-weight: 700; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); margin-top: 24px; }
+.lead { margin: 10px auto 0; max-width: 40em; color: var(--mute); }
+
+/* 상담 후기 */
+.reviews { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: 36px 0 0; padding: 0; list-style: none; }
+.reviews li { display: grid; place-items: center; padding: 22px; background: var(--gray); border-radius: var(--r-in); }
+.reviews li:nth-child(1) { border-top-left-radius: var(--r); }
+.reviews li:nth-child(2) { grid-area: 1 / 2 / 3 / 3; border-radius: var(--r-in) var(--r) var(--r) var(--r-in); }
+.reviews li:nth-child(3) { border-bottom-left-radius: var(--r); }
+.reviews img { display: block; max-width: 100%; border-radius: 12px; }
+
+/* 더 알아보기 */
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: 36px; }
+.more .card { min-height: 236px; grid-template-rows: auto 1fr auto; }
+.more b { align-self: end; }
+.card small { grid-column: 1 / -1; font-size: 15px; color: var(--mute); }
+.more .card:nth-child(1) { border-top-left-radius: var(--r); }
+.more .card:nth-child(2) { border-top-right-radius: var(--r); }
+.more .card:nth-child(5) { border-bottom-left-radius: var(--r); }
+.more .card:nth-child(6) { border-bottom-right-radius: var(--r); }
+
+@media (max-width: 640px) {
+  section { margin-bottom: 88px; }
+  .bento { grid-template-columns: 1fr; grid-template-rows: none; }
+  .bento .main { grid-area: 1 / 1; border-radius: var(--r) var(--r) var(--r-in) var(--r-in); }
+  .bento .card:nth-child(1) { border-top-left-radius: var(--r-in); }
+  .bento .card:nth-child(3) { border-radius: var(--r-in) var(--r-in) var(--r) var(--r); }
+  .bento a.card { min-height: 116px; }
+  .card { padding: 20px 22px; }
+
+  .reviews { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 20px; scroll-padding: 20px; scrollbar-width: none; }
+  .reviews li:nth-child(n) { grid-area: auto; scroll-snap-align: start; border-radius: var(--r); }
+  .more { grid-template-columns: 1fr; }
+  .more .card { min-height: 188px; border-radius: var(--r-in) !important; }
+  .more .card:first-child { border-radius: var(--r) var(--r) var(--r-in) var(--r-in) !important; }
+  .more .card:last-child { border-radius: var(--r-in) var(--r-in) var(--r) var(--r) !important; }
+}

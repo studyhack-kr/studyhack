@@ -10,23 +10,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261220e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@800;900&display=swap">
+<link rel="stylesheet" href="base.css?v=1">
+<link rel="stylesheet" href="home.css?v=5">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
 <header>
-  <div class="wrap">
-    <a class="logo" href="./" aria-label="Study hack 홈">Study<span class="h">hack</span></a>
+  <div class="bar">
+    <a class="logo" href="./" aria-label="Study hack 홈">Studyhack.</a>
     <nav aria-label="주요 메뉴">
-      <a href="./" aria-current="page">HOME</a>
-      <a class="nav-apply" href="workbook.html">전자책 구매</a>
-      <a href="about.html">ABOUT</a>
-      <a href="service.html">SERVICE</a>
-      <a href="diagnosis.html">DIAGNOSIS</a>
-      <a href="story.html">STORY</a>
-      <a href="faq.html">FAQ</a>
-      <a class="nav-apply" href="apply.html">1기 교재 신청</a>
+      <a href="./" aria-current="page">홈</a>
+      <a href="about.html">소개</a>
+      <a href="service.html">서비스</a>
+      <a href="diagnosis.html">학습 진단</a>
+      <a href="story.html">상담 이야기</a>
+      <a href="workbook.html">전자책 구매</a>
+      <a href="apply.html">1기 교재 신청</a>
+      <a href="faq.html">자주 묻는 질문</a>
     </nav>
     <a class="btn small js-consult" href="#">상담 신청</a>
   </div>
@@ -34,64 +38,59 @@
 
 <main>
   <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">STUDYHACK · EDUCATION CONSULTING</div>
-      <h1>공부의 양보다 중요한 것은,<br><span class="mark">공부의 방향</span>입니다.</h1>
-      <p class="lead">학생마다 출발점이 다르면 전략도 달라야 합니다. 영재고·과학고를 준비하는 학생에게 개인별 학습 진단과 전략 설계, 꾸준한 학습 관리를 제공합니다.</p>
-      <ul class="pills" aria-label="제공 서비스">
-        <li>1:1 학습 진단</li>
-        <li>개인별 학습 설계</li>
-        <li>장기 학습 관리</li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn js-consult" href="#">무료 상담 신청 →</a>
-        <a class="btn ghost" href="diagnosis.html">진단 서비스 자세히 보기</a>
+    <div class="word" aria-hidden="true"><span>S</span><span>t</span><span>u</span><span>d</span><span>y</span><span>h</span><span>a</span><span>c</span><span>k</span><i></i></div>
+    <h1>공부의 양보다 중요한 것은, 공부의 방향입니다</h1>
+    <div class="bento">
+      <a class="card" href="diagnosis.html"><span>진단</span><svg><use href="#arr"/></svg><b>1:1 학습 진단</b><small>진단 기준과 진단 리포트 미리보기</small></a>
+      <a class="card" href="workbook.html"><span>전자책</span><svg><use href="#arr"/></svg><b>영재고 대비 24권</b><small>정수론 · 기하 · 대수 · 조합 · 물리화학 · 분석화학</small></a>
+      <a class="card" href="apply.html"><span>공부법 시리즈</span><svg><use href="#arr"/></svg><b>1기 모집 중</b><small>서성한 · SKY · Medical 진학 공부법 PDF 3권</small></a>
+      <div class="card main">
+        <a class="js-consult" href="#"><span>상담</span><svg><use href="#arr"/></svg></a>
+        <div class="field" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="0" aria-label="밀어서 공부의 방향 맞추기">
+        <a class="js-consult big" href="#"><small>우리 아이 방향 찾기</small><b>무료 상담</b></a>
       </div>
     </div>
-  </section>
-  <section class="reviews">
-    <div class="wrap">
-      <h2>상담 후기</h2>
-      <p class="sub">학부모님과 나눈 실제 대화입니다. 이름과 개인정보는 가렸습니다.</p>
-    </div>
-    <div class="marquee">
-      <div class="track">
-        <ul><li><img src="img/review-1.png" alt="학부모 상담 후기: 너무 자세히 알려주셔서 감사해요, 또 궁금한 거 있으면 연락드릴게요" height="380"></li><li><img src="img/review-2.png" alt="학부모 상담 후기: 큰 도움이 되었어요, 통합과학 인강 특히" height="380"></li><li><img src="img/review-3.png" alt="학부모 상담 후기: 진심으로 같이 고민해 주셔서 감사드려요" height="380"></li></ul>
-        <ul aria-hidden="true"><li><img src="img/review-1.png" alt="" height="380"></li><li><img src="img/review-2.png" alt="" height="380"></li><li><img src="img/review-3.png" alt="" height="380"></li></ul>
-        <ul aria-hidden="true"><li><img src="img/review-1.png" alt="" height="380"></li><li><img src="img/review-2.png" alt="" height="380"></li><li><img src="img/review-3.png" alt="" height="380"></li></ul>
-        <ul aria-hidden="true"><li><img src="img/review-1.png" alt="" height="380"></li><li><img src="img/review-2.png" alt="" height="380"></li><li><img src="img/review-3.png" alt="" height="380"></li></ul>
-      </div>
+    <div class="eyebrow">STUDYHACK · EDUCATION CONSULTING</div>
+    <p class="lead">학생마다 출발점이 다르면 전략도 달라야 합니다<br>영재고·과학고를 준비하는 학생에게 개인별 학습 진단과 전략 설계, 꾸준한 학습 관리를 제공합니다</p>
+    <ul class="chips" aria-label="제공 서비스">
+      <li>1:1 학습 진단</li>
+      <li>개인별 학습 설계</li>
+      <li>장기 학습 관리</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn js-consult" href="#">무료 상담 신청 →</a>
+      <a class="btn ghost" href="diagnosis.html">진단 서비스 자세히 보기</a>
     </div>
   </section>
-  <section class="tint">
-    <div class="wrap">
-      <h2>Studyhack을 더 알아보세요</h2>
-      <ul class="go">
-        <li><a href="about.html"><b>Studyhack 소개</b><span>학부모님의 고민과 진단 → 설계 → 관리 방식, 운영자 소개</span></a></li>
-        <li><a href="service.html"><b>서비스</b><span>1:1 학습 진단과 3·6개월 장기 관리</span></a></li>
-        <li><a href="diagnosis.html"><b>학습 진단</b><span>진단 기준과 진단 리포트 미리보기</span></a></li>
-        <li><a href="story.html"><b>상담 이야기</b><span>실제 학부모 상담에서 오간 대화</span></a></li>
-        <li><a href="faq.html"><b>자주 묻는 질문</b><span>대상, 진행 방식, 합격 보장 여부</span></a></li>
-        <li><a href="apply.html"><b>1기 교재 신청</b><span>성적대별 공부법 시리즈 PDF 3권</span></a></li>
-      </ul>
-    </div>
-  </section>
+
   <section>
-    <div class="wrap">
-      <div class="series">
-        <div>
-          <h3 style="margin-top:0">성적대별 공부법 시리즈 1기 모집 중</h3>
-          <p>서성한·SKY·Medical 진학 공부법 PDF 3권</p>
-        </div>
-        <a class="btn ghost" href="apply.html">1기 신청 페이지 보기 →</a>
-      </div>
+    <h2>상담 후기</h2>
+    <p class="sub">학부모님과 나눈 실제 대화입니다. 이름과 개인정보는 가렸습니다</p>
+    <ul class="reviews">
+      <li><img src="img/review-1.png" alt="학부모 상담 후기: 너무 자세히 알려주셔서 감사해요, 또 궁금한 거 있으면 연락드릴게요"></li>
+      <li><img src="img/review-2.png" alt="학부모 상담 후기: 큰 도움이 되었어요, 통합과학 인강 특히"></li>
+      <li><img src="img/review-3.png" alt="학부모 상담 후기: 진심으로 같이 고민해 주셔서 감사드려요"></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Studyhack을 더 알아보세요</h2>
+    <div class="more">
+      <a class="card" href="about.html"><span>소개</span><svg><use href="#arr"/></svg><b>진단하고, 설계하고,<br>관리합니다</b><small>학부모님의 고민과 진단 → 설계 → 관리 방식, 운영자 소개</small></a>
+      <a class="card" href="service.html"><span>서비스</span><svg><use href="#arr"/></svg><b>3·6개월<br>장기 관리</b><small>1:1 학습 진단과 3·6개월 장기 관리</small></a>
+      <a class="card" href="diagnosis.html"><span>학습 진단</span><svg><use href="#arr"/></svg><b>무엇을, 어떤<br>기준으로 보는가</b><small>진단 기준과 진단 리포트 미리보기</small></a>
+      <a class="card" href="story.html"><span>상담 이야기</span><svg><use href="#arr"/></svg><b>실제 상담에서<br>오간 대화</b><small>실제 학부모 상담에서 오간 대화</small></a>
+      <a class="card" href="faq.html"><span>자주 묻는 질문</span><svg><use href="#arr"/></svg><b>신청 전에<br>확인하세요</b><small>대상, 진행 방식, 합격 보장 여부</small></a>
+      <a class="card" href="apply.html"><span>1기 교재 신청</span><svg><use href="#arr"/></svg><b>성적대별 공부법<br>시리즈 1기 모집 중</b><small>서성한·SKY·Medical 진학 공부법 PDF 3권</small></a>
     </div>
   </section>
+
   <section class="final" id="contact">
-    <div class="wrap">
+    <div class="box">
       <div class="eyebrow">START WITH STUDYHACK</div>
-      <h2 style="margin-top:12px">우리 아이에게 필요한 공부의 방향,<br>지금 확인해 보세요.</h2>
-      <p>올바른 학습 전략은 학생의 현재 수준을 이해하는 데서 시작합니다.</p>
+      <h2>우리 아이에게 필요한 공부의 방향,<br>지금 확인해 보세요</h2>
+      <p>올바른 학습 전략은 학생의 현재 수준을 이해하는 데서 시작합니다</p>
       <a class="btn js-consult" href="#">1:1 상담 신청하기 →</a>
       <div class="tagline">STUDYHACK · DIAGNOSIS · PLANNING · MANAGEMENT</div>
     </div>
@@ -100,7 +99,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="logo">Study<span class="h">hack</span></div>
+    <div class="logo">Studyhack.</div>
     <dl>
       <dt>상호</dt><dd></dd>
       <dt>대표자</dt><dd></dd>
@@ -113,5 +112,6 @@
 </footer>
 
 <script src="site.js"></script>
+<script src="home.js?v=1"></script>
 </body>
 </html>
