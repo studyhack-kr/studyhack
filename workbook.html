@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전자책 구매 | Study hack</title>
-<meta name="description" content="Studyhack 정수론·기하·대수·조합·물리화학·분석화학 PDF 교재. 계좌 입금이 확인되면 이메일로 보내 드립니다.">
+<meta name="description" content="KMO가 어떤 시험인지, 왜 준비하는지 먼저 알려 드립니다. Studyhack 정수론·기하·대수·조합·물리화학·분석화학 PDF 교재. 계좌 입금이 확인되면 이메일로 보내 드립니다.">
 <meta property="og:title" content="전자책 구매 | Study hack">
-<meta property="og:description" content="Studyhack 정수론·기하·대수·조합·물리화학·분석화학 PDF 교재. 계좌 입금이 확인되면 이메일로 보내 드립니다.">
+<meta property="og:description" content="KMO가 어떤 시험인지, 왜 준비하는지 먼저 알려 드립니다. Studyhack 정수론·기하·대수·조합·물리화학·분석화학 PDF 교재. 계좌 입금이 확인되면 이메일로 보내 드립니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -16,8 +16,8 @@
 <style>
   .store { display:grid; grid-template-columns:180px 1fr; gap:44px; align-items:start; }
   .store > * { min-width:0; }
-  .side h1 { font-size:34px; font-weight:800; line-height:1.2; }
-  .side h2 { font-size:17px; letter-spacing:-.02em; margin-top:28px; }
+  .side .title { font-size:34px; font-weight:800; line-height:1.2; }
+  .side h2:not(.title) { font-size:17px; letter-spacing:-.02em; margin-top:28px; }
   .cats { display:grid; gap:4px; margin-top:12px; }
   .cats button { min-height:36px; padding:0; border:0; background:none; text-align:left; font:400 15px var(--f-body); color:var(--muted); cursor:pointer; }
   .cats button:hover { color:var(--ink); }
@@ -70,10 +70,48 @@
   .done p { margin:10px 0 0; color:var(--muted); font-size:15px; }
   .pages { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
   .pages img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px; }
+  .kmo { padding-bottom:0; }
+  .kmo h1 { font-size:clamp(34px, 5.6vw, 56px); font-weight:800; line-height:1.2; letter-spacing:-.045em; }
+  .kmo .intro { max-width:35em; margin:18px 0 0; font-size:18px; }
+  .rows { margin:20px 0 0; border-top:2px solid var(--ink); }
+  .rows > div { display:grid; grid-template-columns:180px 1fr; gap:4px 44px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .rows dt { font-weight:800; }
+  .rows dd { margin:0; max-width:38em; }
+  .kmo .jump { margin-top:24px; }
+  .fold { margin-top:44px; border-top:2px solid var(--ink); }
+  .fold > details { padding:0; border:0; border-bottom:1px solid var(--line); }
+  .fold > details > summary { padding:16px 0; }
+  .fold > details > p { margin:0 0 20px; max-width:46em; }
+  .fold .rows, .fold .try { margin:0 0 20px; border-top:1px solid var(--line); }
+  .fold .rows > div:last-child, .fold .try li:last-child { border-bottom:0; }
+  .path { display:grid; grid-template-columns:1fr 1fr 1.5fr; margin:32px 0 0; padding:0; list-style:none; border:2px solid var(--ink); }
+  .path li { padding:22px 24px; }
+  .path li + li { border-left:2px solid var(--ink); }
+  .path li:last-child { background:var(--yellow); }
+  .path b { display:block; font-size:24px; font-weight:800; letter-spacing:-.04em; }
+  .path span { display:block; margin-top:6px; font-size:16px; line-height:1.55; }
+  .path mark { background:none; color:inherit; font-weight:800; }
+  .half { margin:22px 0 0; font-size:clamp(19px, 2.5vw, 23px); font-weight:700; line-height:1.55; letter-spacing:-.03em; }
+  .half + .src { margin-top:10px; }
+  .try { margin:20px 0 0; padding:0; list-style:none; border-top:2px solid var(--ink); }
+  .try li { display:grid; grid-template-columns:180px 1fr auto; gap:6px 44px; align-items:start; padding:20px 0; border-bottom:1px solid var(--line); }
+  .try h3 { font-size:20px; }
+  .try h3 small { display:block; margin-top:2px; font-size:14px; font-weight:500; letter-spacing:0; color:var(--muted); }
+  .try p { margin:0; }
+  .try details { padding:0; border:0; }
+  .try summary { width:max-content; padding:10px 0; font-size:15px; color:var(--muted); }
+  .try details p { margin:0; font-size:16px; color:var(--ink); }
+  .try a { padding:10px 0; font-size:15px; font-weight:700; text-underline-offset:4px; white-space:nowrap; }
+  .src { margin:20px 0 0; font-size:13px; color:var(--muted); }
+  @media (max-width:760px) {
+    .rows > div, .try li { grid-template-columns:1fr; }
+    .path { grid-template-columns:1fr; }
+    .path li + li { border-left:0; border-top:2px solid var(--ink); }
+  }
   [hidden] { display:none !important; }
   @media (max-width:860px) {
     .store { grid-template-columns:1fr; gap:20px; }
-    .side h2 { margin-top:12px; }
+    .side h2:not(.title) { margin-top:12px; }
     .cats { display:flex; overflow-x:auto; gap:20px; }
     .cats button { flex:none; min-height:44px; }
     .items.grid { grid-template-columns:repeat(2,1fr); }
@@ -109,10 +147,46 @@
 </header>
 
 <main>
-  <section>
+  <section class="kmo">
+    <div class="wrap">
+      <h1>KMO, 왜 하는 걸까요?</h1>
+      <p class="intro">토익이 영어 실력을 보여 주는 시험이라면,<br>KMO는 수학 실력을 보여 주는 전국 시험입니다.</p>
+      <ol class="path">
+        <li><b>KMO 공부</b><span>처음 보는 문제를 푸는 힘</span></li>
+        <li><b>영재학교</b><span>경쟁률 6.21대 1, 지필시험</span></li>
+        <li><b>서울대</b><span>수시 합격자 <mark>391명</mark>이 영재학교 출신</span></li>
+      </ol>
+      <p class="half">영재학교가 한 해 뽑는 789명의 <span class="mark">절반에 가까운 숫자</span>입니다.</p>
+      <p class="src">상장은 입시 서류에 쓸 수 없고, 합격이 보장되지도 않습니다. 남는 것은 실력입니다.</p>
+      <a class="btn jump" href="#books">책 보러 가기</a>
+      <div class="fold">
+        <details><summary>어떤 시험인지 보기</summary>
+      <dl class="rows">
+        <div><dt>누가 보나요</dt><dd>중등부는 중학교를 졸업하기 전이면 볼 수 있습니다. 초등학생도 됩니다.</dd></div>
+        <div><dt>1차 시험</dt><dd>5월. 답만 적는 20문항을 2시간 30분 동안 풉니다. 100점 만점입니다.</dd></div>
+        <div><dt>2차 시험</dt><dd>11월. 1차 성적이 좋은 학생만 볼 수 있습니다. 2026년 중등부 수상자는 전국에서 240명이었습니다.</dd></div>
+        <div><dt>무엇이 나오나요</dt><dd>기하, 정수, 함수, 부등식, 경우의 수</dd></div>
+        <div><dt>결과로 받는 것</dt><dd>점수와 문항별 정답률. 중등부 전국상은 응시자의 20% 안팎이 받습니다.</dd></div>
+      </dl>
+        </details>
+        <details><summary>맛보기 문제 풀어 보기</summary>
+      <ul class="try">
+        <li><h3>정수론<small>나머지와 약수</small></h3><div><p>3을 100번 곱한 수를 7로 나누면 나머지는 얼마일까요?</p><details><summary>답 보기</summary><p>4입니다. 3을 여섯 번 곱할 때마다 나머지가 1로 돌아옵니다. 100을 6으로 나눈 나머지가 4이므로 3을 네 번 곱한 81만 보면 됩니다.</p></details></div><a href="#books" data-go="정수론">정수론 책 보기</a></li>
+        <li><h3>기하<small>도형</small></h3><div><p>세 변의 길이가 13, 14, 15인 삼각형의 넓이는 얼마일까요?</p><details><summary>답 보기</summary><p>84입니다. 길이 14인 변에 높이를 그으면 직각삼각형 두 개로 나뉘고, 피타고라스 정리로 높이 12를 얻습니다.</p></details></div><a href="#books" data-go="기하">기하 책 보기</a></li>
+        <li><h3>대수<small>함수와 부등식</small></h3><div><p>둘레가 20인 직사각형 가운데 가장 넓은 것의 넓이는 얼마일까요?</p><details><summary>답 보기</summary><p>25입니다. 가로를 5+x, 세로를 5−x라고 하면 넓이는 25−x²이라 정사각형일 때 가장 넓습니다.</p></details></div><a href="#books" data-go="대수">대수 책 보기</a></li>
+        <li><h3>조합<small>경우의 수</small></h3><div><p>몇 명이 모이면 태어난 달이 같은 두 사람이 반드시 있을까요?</p><details><summary>답 보기</summary><p>13명입니다. 달은 열두 개뿐이라 13명째는 누군가와 겹칠 수밖에 없습니다.</p></details></div><a href="#books" data-go="조합">조합 책 보기</a></li>
+      </ul>
+        </details>
+        <details><summary>숫자의 기준과 출처</summary>
+          <p>서울대 숫자는 2027학년도 수시 최초합격자 2,237명 기준이며 졸업생이 들어 있을 수 있습니다(<a href="https://view.asiae.co.kr/article/2026121818550530371" target="_blank" rel="noopener">아시아경제</a>). 789명은 영재학교 8곳의 정원 내 모집 인원, 경쟁률은 2027학년도에 공개한 7곳 평균입니다(<a href="https://www.veritas-a.com/news/articleView.html?idxno=612603" target="_blank" rel="noopener">베리타스알파</a>). 시험 정보는 대한수학회 <a href="https://www.kmo.or.kr/kmo/sub06.html" target="_blank" rel="noopener">2025년 요강</a>과 <a href="https://www.kmo.or.kr/board/list.html?code=kmo_notice01&amp;num=26376" target="_blank" rel="noopener">2026년 결과 발표</a>를 따랐습니다. Studyhack은 대한수학회와 관련이 없습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="books">
     <div class="wrap store">
       <aside class="side">
-        <h1>전자책 구매</h1>
+        <h2 class="title">전자책 구매</h2>
         <h2>과목</h2>
         <div class="cats" id="subject" role="group" aria-label="과목"></div>
         <h2>단계</h2>
@@ -175,6 +249,6 @@
 </footer>
 
 <script src="site.js"></script>
-<script src="store.js?v=20261225"></script>
+<script src="store.js?v=20261228"></script>
 </body>
 </html>

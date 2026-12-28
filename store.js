@@ -124,6 +124,14 @@ var STORE = {
 
   filter("subject", STORE.SUBJECTS);
   filter("level", STORE.LEVELS);
+  // KMO 설명의 "책 보기"를 누르면 그 과목만 골라 보여 준다
+  document.querySelectorAll("[data-go]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      $("q").value = "";
+      $("level").querySelector('[data-name="전체"]').click();
+      $("subject").querySelector('[data-name="' + a.dataset.go + '"]').click();
+    });
+  });
   $("q").addEventListener("input", render);
   document.querySelector(".view").addEventListener("click", function (e) {
     var b = e.target.closest("button");
